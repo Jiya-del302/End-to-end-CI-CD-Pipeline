@@ -1,0 +1,43 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Pull from Github') {
+            steps {
+                echo 'Pulling a repo from github'
+                git url:'https://github.com/Jiya-del302/End-to-end-CI-CD-Pipeline.git',branch:'main'
+            }
+        }
+        stage('Build') {
+            steps {
+                echo 'Build a docker image'
+                sh 'docker build -t jiyapardeshi/cicdapp ./cicd'
+            }
+        }
+        stage('Deploy') {
+            steps {
+                echo 'Deploy the docker image'
+                sh 'docker run -it -d -p 7000:3000 jiyapardeshi/cicdapp:latest'
+            }
+        }
+         stage('Push') {
+            steps {
+                echo 'Push the image to docker hub'
+                 withCredentials([usernamePassword(credentialsId: 'DockerhubID',
+                                 usernameVariable: 'USER',
+                                 passwordVariable: 'PASS')]) {
+                    sh "docker login -u ${env.USER} -p ${env.PASS}"
+                    sh "docker push jiyapardeshi/cicdapp:latest"
+                }
+            }
+        }
+        post {
+    always {
+        mail to: 'yourmail@gmail.com',
+             subject: 'Jenkins Build Finished',
+             body: 'The pipeline execution is complete.'
+    }
+}
+
+    }
+}
