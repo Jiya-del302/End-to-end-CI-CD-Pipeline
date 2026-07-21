@@ -31,13 +31,5 @@ pipeline {
                 }
             }
         }
-        post {
-    always {
-        mail to: 'yourmail@gmail.com',
-             subject: 'Jenkins Build Finished',
-             body: 'The pipeline execution is complete.'
-    }
-}
-
     }
 }
