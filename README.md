@@ -166,29 +166,6 @@ jiyapardeshi/react-cicd-app:latest
 
 ---
 
-## 📸 Screenshots
-
-You can include screenshots such as:
-
-- React Application
-- Jenkins Pipeline Success
-- Docker Images
-- Running Docker Container
-- Docker Hub Repository
-
-Example folder:
-
-```
-screenshots/
-├── app.png
-├── jenkins-pipeline.png
-├── docker-images.png
-├── running-container.png
-└── dockerhub.png
-```
-
----
-
 ## 🎯 Learning Outcomes
 
 Through this project, I gained hands-on experience with:
