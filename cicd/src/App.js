@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 const MENU_ITEMS = [
-  { id: 1, name: 'Classic Cheeseburger', category: 'Burgers', price: 12.99, image: '🍔', desc: 'Juicy beef patty with sharp cheddar and special sauce.' },
+  { id: 1, name: 'Classic Cheeseburger', category: 'Burgers', price: 13.99, image: '🍔', desc: 'Juicy beef patty with sharp cheddar and special sauce.' },
   { id: 2, name: 'Margherita Pizza', category: 'Pizza', price: 14.50, image: '🍕', desc: 'Fresh mozzarella, basil, and san marzano tomatoes.' },
   { id: 3, name: 'Crispy Pepperoni Pizza', category: 'Pizza', price: 16.50, image: '🍕', desc: 'Loaded with crispy pepperoni and mozzarella.' },
   { id: 4, name: 'Spicy Chicken Wings', category: 'Sides', price: 9.99, image: '🍗', desc: 'Tossed in hot buffalo sauce with blue cheese dip.' },
@@ -70,7 +70,7 @@ export default function App() {
       {/* Notification */}
       {orderPlaced && (
         <div style={styles.notification}>
-          🎉 Order placed successfully! Your food is on the way.
+          🎉 Your Order placed successfully! Your food is on the way.
         </div>
       )}
 
